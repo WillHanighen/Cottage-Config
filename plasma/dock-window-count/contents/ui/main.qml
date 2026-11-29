@@ -8,7 +8,7 @@ PlasmoidItem {
     id: root
     preferredRepresentation: fullRepresentation
     property var repeater: null
-    readonly property var boundMarkers: new WeakSet()
+    readonly property string markerBindingName: "local.cottage.dock-window-count.marker-binding"
     property int attempts: 0
 
     fullRepresentation: Item {
@@ -38,8 +38,8 @@ PlasmoidItem {
         if (!task?.tasksRoot?.iconsOnly || task.inPopup)
             return;
         for (const child of task.children) {
-            if (child.elementId === "group-expander-bottom" && !boundMarkers.has(child)) {
-                boundMarkers.add(child);
+            if (child.elementId === "group-expander-bottom"
+                    && !child.children.some(item => item.objectName === root.markerBindingName)) {
                 markerBinding.createObject(child, {marker: child, task: task});
             }
         }
@@ -47,12 +47,16 @@ PlasmoidItem {
 
     Component {
         id: markerBinding
-        Binding {
+        Item {
+            id: indicator
+            objectName: root.markerBindingName
             required property Item marker
             required property var task
-            target: marker
-            property: "elementId"
-            value: task.childCount >= 3 ? "group-expander-bottom-three" : "group-expander-bottom"
+            Binding {
+                target: indicator.marker
+                property: "elementId"
+                value: indicator.task.childCount >= 3 ? "group-expander-bottom-three" : "group-expander-bottom"
+            }
         }
     }
 
