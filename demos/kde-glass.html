@@ -1,0 +1,132 @@
+<div id="kde-glass" data-wallpaper="orchid">
+  <div class="glass-controls">
+    <label>Wallpaper
+      <select class="form-select" data-wallpaper-select>
+        <option value="orchid">Orchid dusk</option>
+        <option value="reef">Electric reef</option>
+        <option value="mango">Mango sunrise</option>
+      </select>
+    </label>
+    <label class="form-check"><input class="form-check-input" type="checkbox" data-cycle checked> Cycle wallpapers</label>
+    <label class="form-check"><input class="form-check-input" type="checkbox" data-cover> Cover dock</label>
+  </div>
+  <div class="glass-comparison"></div>
+  <template>
+    <section>
+      <h3></h3>
+      <div class="desktop">
+        <div class="wallpaper orchid"></div>
+        <div class="wallpaper reef"></div>
+        <div class="wallpaper mango"></div>
+        <header class="glass top">
+          <span class="workspaces" aria-label="Workspace 1 of 3"><b></b><b></b><b></b></span>
+          <time>Fri 21:42</time>
+          <span class="status" aria-label="Wi-Fi connected, battery 84 percent"><span class="wifi"></span><span class="battery"></span></span>
+        </header>
+        <div class="demo-window" hidden>
+          <div class="window-bar"><span>Files</span><span aria-hidden="true">×</span></div>
+          <div class="window-content"><span class="folder-icon"></span> Home</div>
+        </div>
+        <div class="glass dock" aria-label="Dock with Files, Browser, Terminal and Settings">
+          <span class="app files"><span class="folder-icon"></span></span><span class="app browser">◉</span><span class="app terminal">›_</span><span class="app settings">⚙</span>
+        </div>
+      </div>
+    </section>
+  </template>
+</div>
+<style>
+#kde-glass { --tint: 71 29 83; }
+#kde-glass[data-wallpaper="reef"] { --tint: 5 62 79; }
+#kde-glass[data-wallpaper="mango"] { --tint: 105 44 30; }
+#kde-glass .glass-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-bottom: 1rem; }
+#kde-glass .glass-controls label { display: flex; align-items: center; gap: .45rem; }
+#kde-glass .glass-controls select { font: inherit; color: inherit; background: var(--card, Canvas); border: 1px solid var(--border, GrayText); border-radius: 6px; padding: .25rem; }
+#kde-glass .glass-comparison { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .65rem; }
+#kde-glass h3 { margin: 0 0 .4rem; font: inherit; font-weight: 500; }
+#kde-glass .desktop { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.16; border-radius: 10px; background: #20144c; font: 12px system-ui, sans-serif; }
+#kde-glass .wallpaper { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
+#kde-glass[data-wallpaper="orchid"] .orchid, #kde-glass[data-wallpaper="reef"] .reef, #kde-glass[data-wallpaper="mango"] .mango { opacity: 1; }
+#kde-glass .orchid { background: radial-gradient(ellipse at 10% 100%,#ffcc72,transparent 50%), radial-gradient(ellipse at 100% 8%,#ff76c4,transparent 68%), repeating-linear-gradient(147deg,#26216c 0%,#6945ec 19%,#dc59bb 32%,#35267a 48%); }
+#kde-glass .reef { background: radial-gradient(ellipse at 90% 0%,#b3ffd4,transparent 52%), radial-gradient(ellipse at 8% 93%,#28f6cc,transparent 54%), repeating-linear-gradient(31deg,#042f49 0%,#14c4df 17%,#1d5dd3 28%,#0b2145 46%); }
+#kde-glass .mango { background: radial-gradient(ellipse at 7% 4%,#fff5a3,transparent 52%), radial-gradient(ellipse at 90% 94%,#ff798c,transparent 53%), repeating-linear-gradient(152deg,#81355c 0%,#ffba38 16%,#f55d4a 33%,#743064 48%); }
+#kde-glass .glass { position: absolute; color: #fff; border: 1px solid rgb(255 255 255 / .24); background: var(--glass); backdrop-filter: blur(var(--blur)) saturate(var(--saturation)); box-shadow: 0 3px 10px rgb(9 8 18 / .2); transition: background .9s ease, transform .18s ease, opacity .18s ease; }
+#kde-glass .smoke { --glass: rgb(20 21 28 / .72); --blur: 9px; --saturation: .85; }
+#kde-glass .frost { --glass: rgb(246 248 255 / .64); --ink: #182130; --blur: 14px; --saturation: .7; }
+#kde-glass .tint { --glass: rgb(var(--tint) / .58); --blur: 12px; --saturation: 1.35; }
+#kde-glass .top { inset: 0 0 auto; height: 24px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-inline: 9px; color: var(--ink,#fff); font-weight: 600; }
+#kde-glass .workspaces, #kde-glass .status { display: flex; align-items: center; gap: 4px; }
+#kde-glass .workspaces b { width: 4px; height: 4px; border-radius: 5px; background: currentColor; opacity: .55; }
+#kde-glass .workspaces b:first-child { width: 11px; opacity: 1; }
+#kde-glass .status { justify-self: end; gap: 6px; }
+#kde-glass .wifi { width: 11px; height: 8px; border-top: 2px solid; border-radius: 55%; position: relative; }
+#kde-glass .wifi::after { content: ""; position: absolute; inset: 2px 3px auto; height: 4px; border-top: 2px solid; border-radius: 80%; }
+#kde-glass .battery { width: 12px; height: 7px; border: 1px solid; border-radius: 2px; position: relative; }
+#kde-glass .battery::after { content: ""; position: absolute; inset: 1px 3px 1px 1px; background: currentColor; border-radius: 1px; }
+#kde-glass .dock { bottom: 7px; left: 50%; transform: translateX(-50%); border-radius: 12px; padding: 5px; display: flex; gap: 5px; }
+#kde-glass .app { width: 23px; height: 23px; border-radius: 6px; display: grid; place-items: center; color: #fdfcff; box-shadow: inset 0 1px rgb(255 255 255 / .27); }
+#kde-glass .files { background: #2878ce; }
+#kde-glass .browser { background: #7646dc; font-size: 16px; }
+#kde-glass .terminal { background: #222630; font: 600 12px monospace; }
+#kde-glass .settings { background: #545d70; font-size: 16px; }
+#kde-glass .folder-icon { width: 12px; height: 8px; background: #a6e2ff; border-radius: 2px; position: relative; }
+#kde-glass .folder-icon::before { content: ""; position: absolute; top: -2px; left: 0; width: 5px; height: 4px; border-radius: 1px; background: inherit; }
+#kde-glass .demo-window { position: absolute; inset: 26% 7% -8px; border-radius: 8px; background: #22252c; color: #f4f5f7; border: 1px solid #4a4f59; box-shadow: 0 6px 20px #14152588; }
+#kde-glass .window-bar { display: flex; justify-content: space-between; padding: 5px 9px; background: #333740; border-radius: 8px 8px 0 0; }
+#kde-glass .window-content { display: flex; align-items: center; gap: 6px; padding: 10px; }
+#kde-glass.covered .dock { transform: translate(-50%, 115%); opacity: 0; }
+@media (max-width: 495px) {
+  #kde-glass .glass-comparison { grid-template-columns: 1fr; }
+  #kde-glass .desktop { aspect-ratio: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kde-glass .wallpaper, #kde-glass .glass { transition: none; }
+}
+</style>
+<script>
+(() => {
+  const root = document.getElementById("kde-glass");
+  const comparison = root.querySelector(".glass-comparison");
+  const template = root.querySelector("template");
+  for (const [style, label] of [["smoke", "Charcoal smoke"], ["frost", "Silver frost"], ["tint", "Wallpaper tint"]]) {
+    const variant = template.content.cloneNode(true);
+    variant.querySelector("h3").textContent = label;
+    variant.querySelector(".desktop").classList.add(style);
+    comparison.append(variant);
+  }
+
+  const wallpapers = root.querySelector("[data-wallpaper-select]");
+  const cycle = root.querySelector("[data-cycle]");
+  const cover = root.querySelector("[data-cover]");
+  let timer;
+  cycle.checked = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function showWallpaper() {
+    root.dataset.wallpaper = wallpapers.value;
+  }
+
+  function updateCycle() {
+    clearInterval(timer);
+    if (!cycle.checked) return;
+    timer = setInterval(() => {
+      if (!root.isConnected) {
+        clearInterval(timer);
+        return;
+      }
+      wallpapers.selectedIndex = (wallpapers.selectedIndex + 1) % wallpapers.options.length;
+      showWallpaper();
+    }, 5000);
+  }
+
+  wallpapers.addEventListener("change", () => {
+    showWallpaper();
+    updateCycle();
+  });
+  cycle.addEventListener("change", updateCycle);
+  cover.addEventListener("change", () => {
+    root.classList.toggle("covered", cover.checked);
+    for (const window of comparison.querySelectorAll(".demo-window")) window.hidden = !cover.checked;
+    for (const dock of comparison.querySelectorAll(".dock")) dock.setAttribute("aria-hidden", String(cover.checked));
+  });
+  updateCycle();
+})();
+</script>

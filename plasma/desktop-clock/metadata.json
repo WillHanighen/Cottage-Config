@@ -1,0 +1,11 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "local.cottage.desktop-clock",
+    "Name": "Cottage Desktop Clock",
+    "Description": "A minimal time and date widget for the desktop",
+    "Icon": "preferences-system-time",
+    "Version": "1.0"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

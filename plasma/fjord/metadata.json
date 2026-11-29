@@ -1,0 +1,11 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "KPlugin": {
+    "Id": "local.cottage.fjord",
+    "Name": "Fjord at dusk",
+    "Description": "An animated blue-hour landscape with drifting fog",
+    "Icon": "preferences-desktop-wallpaper",
+    "Version": "1.0"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

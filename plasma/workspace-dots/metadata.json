@@ -1,0 +1,11 @@
+{
+  "KPlugin": {
+    "Id": "local.cottage.workspace-dots",
+    "Name": "Workspace Dots",
+    "Description": "Switch virtual desktops from the panel",
+    "Icon": "preferences-desktop-virtual",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

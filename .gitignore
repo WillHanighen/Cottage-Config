@@ -1,0 +1,33 @@
+# Personal package audit results
+/laptop/package-inventory.tsv
+/laptop/package-review.tsv
+/laptop/removed-packages.txt
+
+# My laptop in general
+/laptop
+
+# Local Plasma state and backups
+/.config/
+/.local/
+/backups/
+/plasma-org.kde.plasma.desktop-appletsrc
+/plasmashellrc
+/kdeglobals
+
+# Steam Workshop inputs and baked wallpaper textures
+/steamapps/
+*.pkg
+/plasma/calm-river/**/river.jpg
+/plasma/calm-river/**/water.png
+
+# Local environment and build output
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+*.qmlc
+*.jsc
+*.swp
+*~
+.DS_Store
