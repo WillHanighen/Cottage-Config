@@ -65,4 +65,5 @@ The theme builds on installed KDE Breeze and Kvantum KvAdaptaDark assets. Calm R
 
 ## AI Disclosure
 
+AI was relied on for this project's development.
 I don't really know what I am doing when ricing DEs, so instead, used an agent to complete the work. Changes were manualy verified to be working, and to my personal taste.
