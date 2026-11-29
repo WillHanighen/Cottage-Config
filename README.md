@@ -1,5 +1,9 @@
 # Cottage Config
 
+<p align="center">
+  <img src="./assets/desktop%20(launcher).png" alt="Desktop with the launcher open" width="44%"> <img src="./assets/desktop.png" alt="Desktop with the launcher closed" width="44%">
+</p>
+
 A Nord-inspired Plasma 6 setup with frosted panels, a centered top-bar clock, a floating dock that hides when covered, and a separate desktop clock widget. The dock shows up to three window dots per app. The desktop clock supports custom time and date formats, including ordinal dates, plus size, spacing, outline, and backdrop controls.
 
 ## Apply the Plasma profile
