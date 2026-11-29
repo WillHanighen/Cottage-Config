@@ -59,10 +59,6 @@ systemctl --user start plasma-plasmashell.service
 
 For a full theme rollback, restore the other backed-up files and reselect your preferred GTK theme, accent, icons, and cursor if needed. Generated themes and widgets are installed in your user data directory.
 
-## Local package audit
-
-On a pacman-based system, `python laptop/audit-packages.py` prints a TSV inventory using package metadata and local signals such as Plasma activity and shell command names. It does not remove packages. Redirect the output to `laptop/package-inventory.tsv` to keep it in a Git-ignored file.
-
 ## Credits
 
 The theme builds on installed KDE Breeze and Kvantum KvAdaptaDark assets. Calm River's artwork comes from the local Workshop project. Those upstream assets retain their respective terms.
