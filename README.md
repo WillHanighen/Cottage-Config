@@ -8,14 +8,13 @@ A Nord-inspired Plasma 6 setup with frosted panels, a centered top-bar clock, a 
 
 ## Apply the Plasma profile
 
-Run the profile from a Plasma 6 session on Arch or an Arch-based distribution. The stock bottom panel already has the required Icons-only Task Manager. If you removed that widget, add it to a bottom panel before running the profile. Setup was tested on Plasma 6.8.3 with Wayland.
+Run the profile as your desktop user from an active Plasma 6 session. Install Plasma Desktop and Workspace, the Breeze Dark color scheme, Breeze icons and cursors, the Qt D-Bus command-line tool, KConfig tools, and Python 3. Package names vary by distribution. The profile was developed on Plasma 6.8.3 with Wayland.
 
-1. Install the profile dependencies if needed.
+1. On Arch and Arch-based distributions, install the profile dependencies if needed.
 
    ```sh
    sudo pacman -S --needed plasma-desktop plasma-workspace breeze breeze-icons breeze-cursors \
-     powerdevil qt6-tools kconfig \
-     kde-gtk-config breeze-gtk kvantum glib2 gsettings-desktop-schemas python noto-fonts
+     qt6-tools kconfig python
    ```
 
 2. From the repository root, run the profile as your desktop user.
@@ -24,7 +23,9 @@ Run the profile from a Plasma 6 session on Arch or an Arch-based distribution. T
    bash plasma/apply.sh
    ```
 
-The script turns the bottom panel into a dock and keeps its pinned apps. It creates a top bar if needed, then installs the widgets and applies the Plasma, Qt, and GTK themes. It restarts Plasma Shell, so the panels disappear briefly. Reopen running apps if their appearance has not refreshed. The profile uses Breeze icons and pointers by default. It picks up Tela Dark and the light Capitaine pointer theme when it finds them in the expected locations.
+The script reuses a bottom task manager and its pinned apps when available. It adds a bottom dock or top bar where needed. The tray uses Plasma's normal ordering and keeps your visibility settings, with Steam set to show when running. On fresh layouts, Plasma handles battery visibility through the tray.
+
+The profile uses Breeze icons and cursors by default and picks up Tela Dark and Capitaine Light from your desktop's data directories. Install Kvantum with KvAdaptaDark for the Qt app theme, Breeze GTK for the GTK theme, and Noto Sans for the clock font. Ghostty styling applies when Ghostty or its configuration is present. The script restarts Plasma Shell, so the panels disappear briefly. Reopen running apps if their appearance has yet to refresh.
 
 Right-click **Cottage Desktop Clock** to change its format or appearance. New clocks start about 15% down the screen. The script keeps the position of an existing clock. The three-dot indicator uses Plasma's task-manager internals, so a Plasma update may affect it.
 
@@ -42,13 +43,13 @@ To build **Calm River** from your local copy of Steam Workshop item `1201340849`
 bash plasma/apply-calm-river.sh /path/to/steamapps/workshop/content/431960/1201340849
 ```
 
-Omit the path to use Steam's default user library. The script extracts the original artwork and bakes a small water animation for Plasma. Workshop files and generated textures stay local. [Calm River on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=1201340849)
+Omit the path to search the default native and Flatpak Steam libraries. Pass the path for a custom library. The script extracts the original artwork and bakes a small water animation for Plasma. Workshop files and generated textures stay local. [Calm River on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=1201340849)
 
 ## Restore your settings
 
 Each apply script prints the path of its backup under `${XDG_STATE_HOME:-$HOME/.local/state}/cottage-plasma`. The wallpaper scripts back up the desktop layout file. The profile script also backs up existing Plasma, GTK, Ghostty, and Kvantum configuration files.
 
-To restore the panel and wallpaper layout from a backup, stop Plasma Shell, copy back the saved layout files, and start it again. Set `backup` to the directory printed during apply.
+To restore the panel and wallpaper layout from a backup, stop Plasma Shell, copy back the saved layout files, and start it again. The example uses a systemd-managed Plasma session. Set `backup` to the directory printed during apply.
 
 ```sh
 backup=/path/to/backup
